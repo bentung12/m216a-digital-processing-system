@@ -1,0 +1,29 @@
+# VCS simulation outputs
+csrc/
+simv*
+*.daidir/
+ucli.key
+*.vpd
+*.vcd
+*.fsdb
+*.saif
+DVEfiles/
+inter.vpd
+
+# Design Compiler work files
+WORK/
+work/
+alib-*/
+*.mr
+*.pvl
+*.syn
+*.svf
+*.ddc
+command.log
+default.svf
+filenames.log
+
+# Editor / OS junk
+*.swp
+*~
+.DS_Store
