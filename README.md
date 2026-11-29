@@ -1,4 +1,4 @@
-# ECE M216A Final Project – Group N
+# ECE M216A Final Project – Group 9
 
 RTL design, verification and optimization of `Project_Top`: 64-bit adder, 8-bit ALU and 16×16 register file behind a shared request interface, with a depth-3 request FIFO, dispatcher and power controller. Due **Sat Dec 5, 10 pm**.
 
@@ -26,18 +26,7 @@ sim/logs/             simulation logs (submitted)
 | 3 | Verification | `tb/tb_Project_Top.v`; regression runs and logs for both designs | 2, 4 |
 | 4 | Synthesis/power | `syn/scripts/genus_synthesis.tcl`; `tb/tb_power_workload.v`; area/timing/power tables | 1, 6, 7 |
 
-Optimization (Wed–Thu): Person 1 on adder/ALU architecture and low-VDD per FU; Person 2 on clock gating and holding idle FU inputs; Person 3 reruns the full regression on every change; Person 4 on incremental synthesis, gate sizing and logging each change's effect.
-
-## Schedule
-
-| Date | Milestone |
-|---|---|
-| Sat–Sun 11/28–29 | Blocks, unit testbenches, system testbench skeleton |
-| Mon 11/30 | First full-system simulation |
-| **Tue 12/1** | **Baseline frozen** (`git tag baseline-v1`) |
-| Wed–Thu 12/2–3 | Optimize + regress |
-| **Fri 12/4** | **Optimized design frozen** |
-| Sat 12/5 | Slides, submit by 10 pm |
+Optimization: Person 1 on adder/ALU architecture and low-VDD per FU; Person 2 on clock gating and holding idle FU inputs; Person 3 reruns the full regression on every change; Person 4 on incremental synthesis, gate sizing and logging each change's effect.
 
 ## Git rules
 
