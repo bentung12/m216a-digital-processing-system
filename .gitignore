@@ -3,12 +3,18 @@ csrc/
 simv*
 *.daidir/
 ucli.key
+vc_hdrs.h
 *.vpd
 *.vcd
 *.fsdb
 *.saif
 DVEfiles/
 inter.vpd
+sim/compile.log
+
+# Icarus (local checks)
+a.out
+sim/simv_*
 
 # Design Compiler work files
 WORK/
