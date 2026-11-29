@@ -1,33 +1,22 @@
-# VCS simulation outputs
+# Simulation outputs (VCS / Xcelium)
 csrc/
 simv*
 *.daidir/
 ucli.key
-vc_hdrs.h
+xcelium.d/
+xrun.log*
+xrun.history
+*.shm/
 *.vpd
 *.vcd
 *.fsdb
 *.saif
-DVEfiles/
-inter.vpd
-sim/compile.log
 
-# Icarus (local checks)
-a.out
-sim/simv_*
-
-# Design Compiler work files
-WORK/
-work/
-alib-*/
-*.mr
-*.pvl
-*.syn
-*.svf
-*.ddc
-command.log
-default.svf
-filenames.log
+# Genus work files (commit the reports you need under syn/reports/)
+genus.log*
+genus.cmd*
+fv/
+.genus*
 
 # Editor / OS junk
 *.swp
