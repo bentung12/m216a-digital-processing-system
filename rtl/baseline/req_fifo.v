@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // ======================================================================
 // req_fifo.v  (baseline)
 // Synchronous request FIFO, DEPTH entries of WIDTH bits.

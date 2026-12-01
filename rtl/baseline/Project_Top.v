@@ -81,7 +81,7 @@ module Project_Top (
         .sum(add_sum), .cout(add_cout), .done(fu_done[1])
     );
 
-    fu_reg u_reg (
+    reg_file u_reg (
         .clk(clk), .reset_n(reset_n), .start(fu_start[2]),
         .write(op_write), .addr(op_addr), .wdata(op_a[15:0]),
         .rdata(reg_rdata), .done(fu_done[2])

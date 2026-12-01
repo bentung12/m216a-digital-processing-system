@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // ======================================================================
 // fu_alu.v  (baseline)
 // 8-bit ALU from Lab 2, wrapped with the common start/done FU protocol.
