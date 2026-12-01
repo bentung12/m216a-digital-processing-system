@@ -23,6 +23,7 @@ set_db library [list $LIB_SLOW $LIB_FAST]
 #------------------------------------------------------------------------------
 
 set script_dir [file dirname [file normalize [info script]]]
+set out_dir    [file normalize "$script_dir/.."]
 set rtl_dir    [file normalize "$script_dir/../../rtl/baseline"]
 
 set_db init_hdl_search_path [list $rtl_dir]
@@ -40,16 +41,14 @@ current_design $DESIGN_NAME
 check_design -unresolved
 
 #------------------------------------------------------------------------------
-# 3. Timing Constraints - Combinational Adder
+# 3. Timing Constraints - 
 #------------------------------------------------------------------------------
 
-# Target maximum combinational delay (ns)
-set TMAX 0.58
+create_clock -name clk -period 0.6 [get_ports clk] 
+set_clock_uncertainty 0.02 [get_clocks clk] 
 
-# Constrain all input-to-output paths
-set_max_delay $TMAX -from [all_inputs] -to [all_outputs]
-
-set_max_area 0
+set_input_delay 0.05 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_output_delay 0.05 -clock clk [all_outputs]
 
 #------------------------------------------------------------------------------
 # 4. Synthesis Settings
@@ -62,8 +61,10 @@ set_db syn_map_effort high
 set_db syn_opt_effort high
 
 # Flatten hierarchy
-set_db auto_ungroup both
+set_db auto_ungroup none
 
+#required so I can use flipflops that reset ot active high, which are needed by the alu
+set_db lbr_seq_in_out_phase_opto true
 
 # Area optimization
 # No explicit maximum area: optimize subject to timing constraints.
@@ -88,27 +89,31 @@ syn_opt -incremental
 # 6. Reports
 #------------------------------------------------------------------------------
 
-report_timing -max -max_paths 10 > $script_dir/reports/project.setuptiming
-report_timing -min -max_paths 10 > $script_dir/reports/project.holdtiming
-report_timing -max_paths 20 -nworst 2 > $script_dir/reports/project.timing
+file mkdir $out_dir/reports/baseline
+file mkdir $out_dir/netlists/baseline
 
-report_area > $script_dir/reports/project.area
-report_power > $script_dir/reports/project.power
-report_gates > $script_dir/reports/project.resources
+set reps_dir    [file normalize "$out_dir/reports/baseline"]
+set nets_dir    [file normalize "$out_dir/netlists/baseline"]
 
-check_design -unresolved > reports/project.check_design
+#report_timing -max -max_paths 10 > $reps_dir/project.setuptiming
+#report_timing -min -max_paths 10 > $reps_dir/project.holdtiming
+report_timing -max_paths 20 -nworst 2 > $reps_dir/project.timing
+
+report_area > $reps_dir/project.area
+report_power > $reps_dir/project.power
+report_gates > $reps_dir/project.resources
+
+check_design -unresolved > $reps_dir/project.check_design
 
 #------------------------------------------------------------------------------
 # 7. Output Files
 #------------------------------------------------------------------------------
 
-file mkdir outputs
+write_hdl > $nets_dir/${DESIGN_NAME}.vg
 
-write_hdl > outputs/${DESIGN_NAME}.vg
+write_sdf > $nets_dir/${DESIGN_NAME}.sdf
 
-write_sdf > outputs/${DESIGN_NAME}.sdf
-
-write_sdc > outputs/${DESIGN_NAME}.sdc
+write_sdc > $nets_dir/${DESIGN_NAME}.sdc
 
 #------------------------------------------------------------------------------
 # 8. Finish
@@ -117,5 +122,4 @@ write_sdc > outputs/${DESIGN_NAME}.sdc
 puts "============================================================"
 puts "GENUS SYNTHESIS COMPLETED"
 puts "Design: $DESIGN_NAME"
-puts "Max Logic Delay: $TMAX ns"
 puts "============================================================"
