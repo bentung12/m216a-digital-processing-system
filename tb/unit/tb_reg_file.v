@@ -102,7 +102,7 @@ module tb_reg_file;
             start = 1'b0;
             write = ~tw; addr = ~ta; wdata = ~td;   // must be ignored
 
-            lat = 0;
+            lat = 1;
             while (!done && lat < TIMEOUT) begin
                 @(negedge clk);
                 lat = lat + 1;
