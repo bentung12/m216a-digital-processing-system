@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // ======================================================================
 // fu_adder.v  (baseline)
 // 64-bit adder with carry-in/carry-out, wrapped with the common

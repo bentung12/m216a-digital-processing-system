@@ -96,7 +96,7 @@ module tb_fu_adder;
             start = 1'b0;
             a = ~ta; b = ~tb; cin = ~tc; // must be ignored
 
-            lat = 0;
+            lat = 1;
             while (!done && lat < TIMEOUT) begin
                 @(negedge clk);
                 lat = lat + 1;

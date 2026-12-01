@@ -101,7 +101,7 @@ module tb_fu_alu;
             start = 1'b0;
             a = $random; b = $random; opcode = $random;   // must be ignored
 
-            lat = 0;
+            lat = 1;
             while (!done && lat < TIMEOUT) begin
                 @(negedge clk);
                 lat = lat + 1;

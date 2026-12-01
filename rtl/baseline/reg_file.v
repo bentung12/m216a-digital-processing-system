@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // ======================================================================
 // reg_file.v  (baseline)
 // 16 x 16-bit register file, one read OR write per start pulse.
