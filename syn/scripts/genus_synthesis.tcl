@@ -16,15 +16,18 @@ set LIB_FAST $LIB_PATH/N16ADFP_StdCellff0p88vm40c.lib
 # Use the Liberty files corresponding to your DC .db libraries.
 
 set_db init_lib_search_path $LIB_PATH
-set_db library [list $LIB_SLOW $LIB_FAST]
+#set_db library [list $LIB_SLOW $LIB_FAST]
+set_db library $LIB_SLOW
 
 #------------------------------------------------------------------------------
 # 2. Read RTL and Elaborate
 #------------------------------------------------------------------------------
 
+set VAR baseline
+
 set script_dir [file dirname [file normalize [info script]]]
 set out_dir    [file normalize "$script_dir/.."]
-set rtl_dir    [file normalize "$script_dir/../../rtl/baseline"]
+set rtl_dir    [file normalize "$script_dir/../../rtl/$VAR"]
 
 set_db init_hdl_search_path [list $rtl_dir]
 
@@ -89,11 +92,11 @@ syn_opt -incremental
 # 6. Reports
 #------------------------------------------------------------------------------
 
-file mkdir $out_dir/reports/baseline
-file mkdir $out_dir/netlists/baseline
+file mkdir $out_dir/reports/$VAR
+file mkdir $out_dir/netlists/$VAR
 
-set reps_dir    [file normalize "$out_dir/reports/baseline"]
-set nets_dir    [file normalize "$out_dir/netlists/baseline"]
+set reps_dir    [file normalize "$out_dir/reports/$VAR"]
+set nets_dir    [file normalize "$out_dir/netlists/$VAR"]
 
 #report_timing -max -max_paths 10 > $reps_dir/project.setuptiming
 #report_timing -min -max_paths 10 > $reps_dir/project.holdtiming
@@ -109,7 +112,7 @@ check_design -unresolved > $reps_dir/project.check_design
 # 7. Output Files
 #------------------------------------------------------------------------------
 
-write_hdl > $nets_dir/${DESIGN_NAME}.vg
+write_hdl > $nets_dir/${DESIGN_NAME}.v
 
 write_sdf > $nets_dir/${DESIGN_NAME}.sdf
 

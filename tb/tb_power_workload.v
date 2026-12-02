@@ -82,8 +82,6 @@ module tb_power_workload;
             while (!tb_req_ready) begin
                 @(posedge tb_clk);
             end
-
-            @(negedge tb_clk);
         end
     endtask
 
@@ -115,6 +113,7 @@ module tb_power_workload;
                 if (unit == 2'b10) reg_wr = ~reg_wr;       // Alternates write/read
             end
 
+            @(negedge tb_clk);
             tb_req_valid <= 1'b0;
 
             // Wait until all 300 responses complete
@@ -122,6 +121,11 @@ module tb_power_workload;
             @(posedge tb_clk);
         end
     endtask
+
+    initial begin 
+	$sdf_annotate("../syn/netlists/baseline/Project_Top.sdf", dut); 
+    end
+	
 
     initial begin
         // 0. Initialize inputs cleanly
@@ -144,7 +148,7 @@ module tb_power_workload;
         @(posedge tb_clk);
 
         // 2. Start VCD dump and cycle/response measurement
-        $dumpfile("workload.vcd");
+        $dumpfile("../syn/netlists/baseline/workload.vcd");
         $dumpvars(0, tb_power_workload.dut);
         measuring = 1'b1;
 
