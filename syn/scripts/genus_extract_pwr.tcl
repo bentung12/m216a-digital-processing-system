@@ -18,7 +18,10 @@ elaborate Project_Top
 read_sdc $nets_dir/Project_Top.sdc
 
 # 4. Read VCD switching activity for the DUT scope
-read_vcd -static -vcd_scope tb_power_workload/dut $nets_dir/workload.vcd
+
+redirect -tee $reps_dir/vcd.annotations {
+	read_vcd -static -vcd_scope tb_power_workload/dut $nets_dir/workload.vcd
+}
 
 # 5. Generate total and per-block hierarchical power reports
 

@@ -104,8 +104,6 @@ set nets_dir    [file normalize "$out_dir/netlists/$VAR"]
 #report_timing -max -max_paths 10 > $reps_dir/project.setuptiming
 #report_timing -min -max_paths 10 > $reps_dir/project.holdtiming
 report_timing -max_paths 20 -nworst 2 > $reps_dir/project.timing_late
-report_timing -early -max_paths 20 -nworst 2 > $reps_dir/project.timing_early
-
 
 set target_modules {dispatcher fu_adder fu_alu power_ctrl reg_file req_fifo}
 
@@ -114,13 +112,10 @@ foreach mod $target_modules {
     set insts [get_db hinsts -if ".module.name == $mod"]
 
     if {[llength $insts] > 0} {
-
-        # Get all pins belonging to these instances
-        set mod_pins [get_db $insts .pins]
-
-        # Option A: All paths ending inside this module (includes boundary inputs -> internal FFs)
-        report_timing -to $mod_pins -max_paths 5 > $reps_dir/$mod.timing
-
+	set mod_hpins [get_db $insts .hpins]
+	if {[llength $mod_hpins] > 0} {
+        	report_timing -through $mod_hpins -hpins -max_paths 5 > $reps_dir/$mod.timing
+	}
     } else {
         puts "WARNING: No instances found for module $mod (check if ungrouped/flattened)."
     }
@@ -132,6 +127,7 @@ report_area > $reps_dir/project.area
 report_gates > $reps_dir/project.resources
 
 check_design -unresolved > $reps_dir/project.check_design
+check_timing_intent > $reps_dir/project.constrained
 
 #------------------------------------------------------------------------------
 # 7. Output Files
