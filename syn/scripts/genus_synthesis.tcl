@@ -50,8 +50,11 @@ check_design -unresolved
 create_clock -name clk -period 0.6 [get_ports clk] 
 set_clock_uncertainty 0.02 [get_clocks clk] 
 
-set_input_delay 0.05 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
-set_output_delay 0.05 -clock clk [all_outputs]
+#Values are based on clock percentage from lab_1 clock (which we didn't use)
+set_input_delay 0.036 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_input_delay -min 0.018 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_output_delay 0.036 -clock clk [all_outputs]
+set_output_delay -min 0.018 -clock clk [all_outputs]
 
 #------------------------------------------------------------------------------
 # 4. Synthesis Settings
@@ -63,7 +66,7 @@ set_db syn_generic_effort high
 set_db syn_map_effort high
 set_db syn_opt_effort high
 
-# Flatten hierarchy
+# dont Flatten hierarchy
 set_db auto_ungroup none
 
 #required so I can use flipflops that reset ot active high, which are needed by the alu
@@ -100,10 +103,32 @@ set nets_dir    [file normalize "$out_dir/netlists/$VAR"]
 
 #report_timing -max -max_paths 10 > $reps_dir/project.setuptiming
 #report_timing -min -max_paths 10 > $reps_dir/project.holdtiming
-report_timing -max_paths 20 -nworst 2 > $reps_dir/project.timing
+report_timing -max_paths 20 -nworst 2 > $reps_dir/project.timing_late
+report_timing -early -max_paths 20 -nworst 2 > $reps_dir/project.timing_early
+
+
+set target_modules {dispatcher fu_adder fu_alu power_ctrl reg_file req_fifo}
+
+foreach mod $target_modules {
+    # Find all hierarchical instances of this module
+    set insts [get_db hinsts -if ".module.name == $mod"]
+
+    if {[llength $insts] > 0} {
+
+        # Get all pins belonging to these instances
+        set mod_pins [get_db $insts .pins]
+
+        # Option A: All paths ending inside this module (includes boundary inputs -> internal FFs)
+        report_timing -to $mod_pins -max_paths 5 > $reps_dir/$mod.timing
+
+    } else {
+        puts "WARNING: No instances found for module $mod (check if ungrouped/flattened)."
+    }
+}
 
 report_area > $reps_dir/project.area
-report_power > $reps_dir/project.power
+#No point reporting power if it will be more confusing than useful
+#report_power > $reps_dir/project.power
 report_gates > $reps_dir/project.resources
 
 check_design -unresolved > $reps_dir/project.check_design

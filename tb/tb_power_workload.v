@@ -77,10 +77,13 @@ module tb_power_workload;
             tb_req_cin    <= cin;
             tb_req_write  <= write;
 
+            //wait one cycle after writing new values so req_ready has a chance to drop
+            //moving to negedge fixes the race condition
+            @(negedge tb_clk);
+
             // Hold valid and all fields stable until accepted
-            @(posedge tb_clk);
             while (!tb_req_ready) begin
-                @(posedge tb_clk);
+                @(negedge tb_clk);
             end
         end
     endtask
@@ -122,8 +125,9 @@ module tb_power_workload;
         end
     endtask
 
+    //set up SDF so modelsim can detect it
     initial begin 
-	$sdf_annotate("../syn/netlists/baseline/Project_Top.sdf", dut); 
+	$sdf_annotate("../syn/netlists/baseline/Project_Top.sdf", dut, , , "MAXIMUM");
     end
 	
 
