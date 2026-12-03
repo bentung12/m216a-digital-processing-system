@@ -1,9 +1,9 @@
 `timescale 1ns/1ps
 // ======================================================================
-// req_fifo.v  (baseline)
+// req_fifo.v  (optimized)
 // Synchronous request FIFO, DEPTH entries of WIDTH bits.
 //
-// Behavior:
+// Behavior (identical to the baseline):
 //   - data_out shows the oldest entry whenever the FIFO is nonempty
 //     (show-ahead); its value is don't-care when empty.
 //   - pop removes the head on the rising edge. A pop while empty is
@@ -13,7 +13,14 @@
 //     pop is ignored.
 //   - No empty-FIFO bypass: a pushed entry appears on data_out only after
 //     the edge that stores it.
-//   - Reset (async, active low) empties the FIFO and clears all entries.
+//   - Reset (async, active low) empties the FIFO.
+//
+// Change from the baseline:
+//   - The storage array has no reset (DEPTH x WIDTH flops become plain,
+//     smaller non-reset flops). Reset still clears the pointers and the
+//     occupancy count, which is what cancels all pending requests. An entry
+//     is only ever read (data_out while nonempty) after it has been written,
+//     so the storage contents after reset are never used.
 //
 // Implementation: circular buffer with read/write pointers and an
 // occupancy counter. full/empty decode directly from the counter.
@@ -41,8 +48,6 @@ module req_fifo #(
     reg [AW-1:0]    rd_ptr;
     reg [CW-1:0]    count;
 
-    integer i;
-
     // Accepted operations
     wire do_pop  = pop  & ~empty;
     wire do_push = push & (~full | do_pop);
@@ -59,15 +64,10 @@ module req_fifo #(
         end
     endfunction
 
-    // Storage
-    always @(posedge clk or negedge reset_n) begin
-        if (!reset_n) begin
-            for (i = 0; i < DEPTH; i = i + 1)
-                mem[i] <= {WIDTH{1'b0}};
-        end
-        else if (do_push) begin
+    // Storage: no reset (contents are never read before being written)
+    always @(posedge clk) begin
+        if (do_push)
             mem[wr_ptr] <= data_in;
-        end
     end
 
     // Pointers and occupancy
