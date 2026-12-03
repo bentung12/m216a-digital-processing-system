@@ -22,3 +22,10 @@ fv/
 *.swp
 *~
 .DS_Store
+
+# ModelSim / Questa
+work/
+transcript
+*.wlf
+wlf*
+modelsim.ini
