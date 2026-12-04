@@ -13,9 +13,17 @@
 //   - start->done latency (checked against EXP_LAT and reported)
 //   - Reset during an in-flight operation cancels it
 //
-// Run (ModelSim):  vlog rtl/baseline/fu_adder.v tb/unit/tb_fu_adder.v
-//                  vsim -c tb_fu_adder -do "run -all; quit"
-// Run (Icarus):    iverilog -o sim_add rtl/baseline/fu_adder.v tb/unit/tb_fu_adder.v
+// The same testbench checks both adders; only the expected latency differs
+// (baseline = 2 cycles, the default; optimized = 1 cycle).
+//
+// Run baseline (ModelSim):
+//     vlog rtl/baseline/fu_adder.v tb/unit/tb_fu_adder.v
+//     vsim -c tb_fu_adder -do "run -all; quit"
+// Run optimized (ModelSim):
+//     vlog rtl/opt/fu_adder.v tb/unit/tb_fu_adder.v
+//     vsim -c -gEXP_LAT=1 tb_fu_adder -do "run -all; quit"
+// Run (Icarus):    iverilog [-P tb_fu_adder.EXP_LAT=1] -o sim_add \
+//                      rtl/<baseline|opt>/fu_adder.v tb/unit/tb_fu_adder.v
 //                  vvp sim_add
 // ======================================================================
 `timescale 1ns/1ps
