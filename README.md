@@ -21,10 +21,10 @@ sim/logs/             simulation logs (submitted)
 
 | Person | Role | Files | Report slides |
 |---|---|---|---|
-| 1 | Datapath + FIFO | `rtl/*/fu_adder.v`, `fu_alu.v`, `reg_file.v`, `req_fifo.v`; `tb/unit/tb_fu_adder.v`, `tb_fu_alu.v`, `tb_reg_file.v`, `tb_req_fifo.v` | 5, 6 (FU parts) |
-| 2 | Control | `rtl/*/power_ctrl.v`, `dispatcher.v`, `Project_Top.v`; `tb/unit/tb_power_ctrl.v` | 3 |
-| 3 | Verification | `tb/tb_Project_Top.v`; regression runs and logs for both designs | 2, 4 |
-| 4 | Synthesis/power | `syn/scripts/genus_synthesis.tcl`; `tb/tb_power_workload.v`; area/timing/power tables | 1, 6, 7 |
+| 1 | Datapath + FIFO | `rtl/*/fu_adder.v`, `fu_alu.v`, `reg_file.v`, `req_fifo.v`; `tb/unit/tb_fu_adder.v`, `tb_fu_alu.v`, `tb_reg_file.v`, `tb_req_fifo.v` | 6, 7 (FU parts) |
+| 2 | Control | `rtl/*/power_ctrl.v`, `dispatcher.v`, `Project_Top.v`; `tb/unit/tb_power_ctrl.v` | 4 |
+| 3 | Verification | `tb/tb_Project_Top.v`; regression runs and logs for both designs | 3, 5 |
+| 4 | Synthesis/power | `syn/scripts/genus_synthesis.tcl`; `tb/tb_power_workload.v`; area/timing/power tables | 2, 7, 8 |
 
 Optimization: Person 1 on adder/ALU architecture and low-VDD per FU; Person 2 on clock gating and holding idle FU inputs; Person 3 reruns the full regression on every change; Person 4 on incremental synthesis, gate sizing and logging each change's effect.
 
