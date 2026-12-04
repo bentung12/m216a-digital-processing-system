@@ -50,7 +50,6 @@ check_design -unresolved
 create_clock -name clk -period 0.6 [get_ports clk] 
 set_clock_uncertainty 0.02 [get_clocks clk] 
 
-#Values are based on clock percentage from lab_1 clock (which we didn't use)
 set_input_delay 0.05 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
 set_input_delay -min 0.03 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
 set_output_delay 0.05 -clock clk [all_outputs]
