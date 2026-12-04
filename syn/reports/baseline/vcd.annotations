@@ -70,8 +70,8 @@ Sequential Outputs
   Inferred ICGC            0           0            0      0        N/A 
   Total ICGC               0           0            0      0        N/A 
 Drivers                                                                 
-  Driver nets           3058           0            0   3058    100.00% 
-  RTL Driver nets       2916           0            0   2916    100.00% 
+  Driver nets           3102           0            0   3102    100.00% 
+  RTL Driver nets       2960           0            0   2960    100.00% 
 DFT                                                                     
   Input Ports              0           0            0      0        N/A 
   Flop Outputs             0           0            0      0        N/A 

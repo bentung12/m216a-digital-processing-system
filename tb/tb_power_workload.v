@@ -80,10 +80,13 @@ module tb_power_workload;
             //wait one cycle after writing new values so req_ready has a chance to drop
             //moving to negedge fixes the race condition
             @(negedge tb_clk);
+	    //negedge is too early, doesn't leave enough time to propagate
+	    #299;
 
             // Hold valid and all fields stable until accepted
             while (!tb_req_ready) begin
                 @(negedge tb_clk);
+		#299;
             end
         end
     endtask

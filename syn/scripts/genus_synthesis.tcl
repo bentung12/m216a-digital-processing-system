@@ -51,15 +51,26 @@ create_clock -name clk -period 0.6 [get_ports clk]
 set_clock_uncertainty 0.02 [get_clocks clk] 
 
 #Values are based on clock percentage from lab_1 clock (which we didn't use)
-set_input_delay 0.036 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
-set_input_delay -min 0.018 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
-set_output_delay 0.036 -clock clk [all_outputs]
-set_output_delay -min 0.018 -clock clk [all_outputs]
+set_input_delay 0.05 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_input_delay -min 0.03 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_output_delay 0.05 -clock clk [all_outputs]
+set_output_delay -min 0.03 -clock clk [all_outputs]
 
 #------------------------------------------------------------------------------
 # 4. Synthesis Settings
 #------------------------------------------------------------------------------
 
+#Drive and load cells
+set unit_inv [lindex [get_db lib_cells *INVD1*] 0]
+set inv_name [get_db $unit_inv .base_name]
+set inv_in   [get_db $unit_inv .lib_pins -if {.direction == in}]
+set inv_out  [get_db $unit_inv .lib_pins -if {.direction == out}]
+
+set unit_cap [get_db $inv_in .capacitance]
+set load_16x [expr {16.0 * $unit_cap}]
+set_load $load_16x [all_outputs]
+set drive_inputs [remove_from_collection [all_inputs] [get_ports clk]]
+set_driving_cell -lib_cell $inv_name -pin [get_db $inv_out .base_name] $drive_inputs
 
 # High effort synthesis
 set_db syn_generic_effort high
@@ -109,7 +120,7 @@ set target_modules {dispatcher fu_adder fu_alu power_ctrl reg_file req_fifo}
 
 foreach mod $target_modules {
     # Find all hierarchical instances of this module
-    set insts [get_db hinsts -if ".module.name == $mod"]
+    set insts [get_db hinsts -if ".module.name == $mod || .module.name == ${mod}_*"]
 
     if {[llength $insts] > 0} {
 	set mod_hpins [get_db $insts .hpins]
