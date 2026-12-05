@@ -59,12 +59,12 @@ set_output_delay -min 0.03 -clock clk [all_outputs]
 
 # Per-module path budget multipliers (fraction of nominal clock period)
 array set path_percentage {
-    fu_alu      0.75
-    fu_adder    0.75
-    power_ctrl  0.85
-    dispatcher  0.85
-    reg_file    0.75
-    req_fifo    0.85
+    fu_alu      0.55
+    fu_adder    0.50
+    power_ctrl  1
+    dispatcher  1
+    reg_file    0.5
+    req_fifo    1
 }
 
 # Sort from loosest (largest) to tightest (smallest) multiplier so that if a
@@ -74,6 +74,10 @@ foreach {mod pct} [array get path_percentage] {
     lappend sorted_mods [list $pct $mod]
 }
 set sorted_mods [lsort -real -decreasing -index 0 $sorted_mods]
+set clk_obj [lindex [get_db clocks] 0]
+set clk_period [get_db $clk_obj .period]
+
+puts "DB Clock Period(ps): $clk_period"
 
 foreach entry $sorted_mods {
     set pct [lindex $entry 0]
@@ -88,7 +92,7 @@ foreach entry $sorted_mods {
     if {[llength $insts] > 0} {
         set mod_hpins [get_db $insts .hpins]
         if {[llength $mod_hpins] > 0} {
-            set max_dly [expr {$clk_period * $pct}]
+            set max_dly [expr {($clk_period * $pct) / 1000.0}]
             set_max_delay $max_dly -through $mod_hpins
             puts [format "INFO: %-15s | Factor: %4.2f | Tightened max_delay: %s" $mod $pct $max_dly]
         }
@@ -135,7 +139,7 @@ set_db lbr_seq_in_out_phase_opto true
 # No explicit maximum area: optimize subject to timing constraints.
 
 set_db dp_analytical_opt extreme
-set_db design_power_effort extreme
+set_db design_power_effort high 
 set_db opt_leakage_to_dynamic_ratio 0.0
 
 #------------------------------------------------------------------------------
@@ -162,7 +166,7 @@ set nets_dir    [file normalize "$out_dir/netlists/$VAR"]
 
 #report_timing -max -max_paths 10 > $reps_dir/project.setuptiming
 #report_timing -min -max_paths 10 > $reps_dir/project.holdtiming
-report_timing -max_paths 20 -nworst 2 > $reps_dir/project.timing_late
+report_timing -max_paths 1000 -nworst 2 > $reps_dir/project.timing_late
 
 set target_modules {dispatcher fu_adder fu_alu power_ctrl reg_file req_fifo}
 
@@ -173,7 +177,7 @@ foreach mod $target_modules {
     if {[llength $insts] > 0} {
 	set mod_hpins [get_db $insts .hpins]
 	if {[llength $mod_hpins] > 0} {
-        	report_timing -through $mod_hpins -hpins -max_paths 5 > $reps_dir/$mod.timing
+        	report_timing -through $mod_hpins -hpins -max_paths 500 > $reps_dir/$mod.timing
 	}
     } else {
         puts "WARNING: No instances found for module $mod (check if ungrouped/flattened)."
