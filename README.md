@@ -8,7 +8,7 @@ RTL design, verification and optimization of `Project_Top`: 64-bit adder, 8-bit 
 labs/lab1_adder/      original Lab 1 adder (reference copy, don't edit)
 labs/lab2_alu/        original Lab 2 ALU (reference copy, don't edit)
 rtl/baseline/         baseline RTL
-rtl/opt/              optimized RTL (copied from baseline at the freeze)
+rtl/opt/              optimized RTL
 tb/                   system testbench, power workload testbench
 tb/unit/              unit testbenches
 syn/scripts/          Genus synthesis script
