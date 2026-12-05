@@ -1,0 +1,8 @@
+# Files left out of the submission archive. Build Group-9.ZIP from the repo root with:
+#   git archive --format=zip --prefix=Group-9/ -o ../Group-9.zip HEAD
+labs/           export-ignore
+pwr_sim/        export-ignore
+*.csd           export-ignore
+.gitkeep        export-ignore
+.gitignore      export-ignore
+.gitattributes  export-ignore

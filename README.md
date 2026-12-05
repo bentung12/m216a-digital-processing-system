@@ -8,7 +8,7 @@ RTL design, verification and optimization of `Project_Top`: 64-bit adder, 8-bit 
 labs/lab1_adder/      original Lab 1 adder (reference copy, don't edit)
 labs/lab2_alu/        original Lab 2 ALU (reference copy, don't edit)
 rtl/baseline/         baseline RTL
-rtl/opt/              optimized RTL (copied from baseline at the freeze)
+rtl/opt/              optimized RTL
 tb/                   system testbench, power workload testbench
 tb/unit/              unit testbenches
 syn/scripts/          Genus synthesis script
@@ -27,13 +27,6 @@ sim/logs/             simulation logs (submitted)
 | 4 | Synthesis/power | `syn/scripts/genus_synthesis.tcl`; `tb/tb_power_workload.v`; area/timing/power tables | 1, 6, 7 |
 
 Optimization: Person 1 on adder/ALU architecture and low-VDD per FU; Person 2 on clock gating and holding idle FU inputs; Person 3 reruns the full regression on every change; Person 4 on incremental synthesis, gate sizing and logging each change's effect.
-
-## Git rules
-
-- Work on your own branch (e.g. `ben/fifo`); merge into `main` at least daily.
-- `main` must always compile and pass the unit testbenches.
-- Pull before you start working. Open a quick PR if you change a module's ports.
-- Optimization experiments go on `opt/*` branches; only winners get merged into `rtl/opt/`.
 
 ## Fixed instance names in `Project_Top`
 
