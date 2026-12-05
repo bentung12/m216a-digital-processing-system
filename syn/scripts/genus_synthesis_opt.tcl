@@ -59,10 +59,10 @@ set_output_delay -min 0.03 -clock clk [all_outputs]
 # Per-module path budget multipliers (fraction of nominal clock period)
 array set path_percentage {
     fu_alu      0.55
-    fu_adder    0.50
+    fu_adder    0.45
     power_ctrl  1
     dispatcher  1
-    reg_file    0.5
+    reg_file    0.2
     req_fifo    1
 }
 
