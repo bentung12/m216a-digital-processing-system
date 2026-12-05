@@ -28,13 +28,6 @@ sim/logs/             simulation logs (submitted)
 
 Optimization: Person 1 on adder/ALU architecture and low-VDD per FU; Person 2 on clock gating and holding idle FU inputs; Person 3 reruns the full regression on every change; Person 4 on incremental synthesis, gate sizing and logging each change's effect.
 
-## Git rules
-
-- Work on your own branch (e.g. `ben/fifo`); merge into `main` at least daily.
-- `main` must always compile and pass the unit testbenches.
-- Pull before you start working. Open a quick PR if you change a module's ports.
-- Optimization experiments go on `opt/*` branches; only winners get merged into `rtl/opt/`.
-
 ## Fixed instance names in `Project_Top`
 
 `u_fifo`, `u_disp`, `u_pwr`, `u_alu`, `u_adder`, `u_reg`. The system testbench and per-block synthesis reports depend on them, so keep them identical in both designs.
