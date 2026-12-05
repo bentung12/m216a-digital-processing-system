@@ -122,10 +122,15 @@ foreach mod $target_modules {
     set insts [get_db hinsts -if ".module.name == $mod || .module.name == ${mod}_*"]
 
     if {[llength $insts] > 0} {
-	set mod_hpins [get_db $insts .hpins]
-	if {[llength $mod_hpins] > 0} {
-        	report_timing -through $mod_hpins -hpins -max_paths 5 > $reps_dir/$mod.timing
-	}
+        # Collect all sequential leaf instances inside these hierarchies
+        set seq_insts [get_db $insts .insts -if {.is_sequential == true}]
+
+        if {[llength $seq_insts] > 0} {
+            # Constrain both startpoint and endpoint to internal sequential cells
+            report_timing -from $seq_insts -to $seq_insts -max_paths 5 > $reps_dir/$mod.timing
+        } else {
+            puts "WARNING: No sequential cells found inside module $mod (may be purely combinational or ungrouped)."
+        }
     } else {
         puts "WARNING: No instances found for module $mod (check if ungrouped/flattened)."
     }

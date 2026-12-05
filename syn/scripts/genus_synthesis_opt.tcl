@@ -83,18 +83,26 @@ foreach entry $sorted_mods {
     set pct [lindex $entry 0]
     set mod [lindex $entry 1]
 
-    # Preserve hierarchy so small blocks (e.g., power_ctrl) are not flattened during optimization
+    # Preserve hierarchy and prevent logic from being pushed across boundaries
     set_db -quiet [get_db modules ${mod}*] .ungroup_ok false
+    set_db -quiet [get_db modules ${mod}*] .boundary_opto false
 
     # Match both unparameterized ($mod) and parameterized (${mod}_*) module names
     set insts [get_db hinsts -if ".module.name == $mod || .module.name == ${mod}_*"]
 
     if {[llength $insts] > 0} {
-        set mod_hpins [get_db $insts .hpins]
-        if {[llength $mod_hpins] > 0} {
-            set max_dly [expr {($clk_period * $pct) / 1000.0}]
-            set_max_delay $max_dly -through $mod_hpins
-            puts [format "INFO: %-15s | Factor: %4.2f | Tightened max_delay: %s" $mod $pct $max_dly]
+        set max_dly [expr {($clk_period * $pct) / 1000.0}]
+
+        # Loop per instance so multi-instantiated modules don't constrain cross-instance paths
+        foreach inst $insts {
+            set seq_insts [get_db $inst .insts -if {.is_sequential == true}]
+            if {[llength $seq_insts] > 0} {
+                set_max_delay $max_dly -from $seq_insts -to $seq_insts
+                puts [format "INFO: %-15s (%s) | Factor: %4.2f | Tightened max_delay: %s" \
+                    $mod [get_db $inst .base_name] $pct $max_dly]
+            } else {
+                puts "WARNING: No sequential cells in [get_db $inst .name] (purely combinational?)."
+            }
         }
     } else {
         puts "WARNING: No instances found for module $mod (check module name)."
@@ -175,10 +183,15 @@ foreach mod $target_modules {
     set insts [get_db hinsts -if ".module.name == $mod || .module.name == ${mod}_*"]
 
     if {[llength $insts] > 0} {
-	set mod_hpins [get_db $insts .hpins]
-	if {[llength $mod_hpins] > 0} {
-        	report_timing -through $mod_hpins -hpins -max_paths 500 > $reps_dir/$mod.timing
-	}
+        # Collect all sequential leaf instances inside these hierarchies
+        set seq_insts [get_db $insts .insts -if {.is_sequential == true}]
+
+        if {[llength $seq_insts] > 0} {
+            # Constrain both startpoint and endpoint to internal sequential cells
+            report_timing -from $seq_insts -to $seq_insts -max_paths 5 > $reps_dir/$mod.timing
+        } else {
+            puts "WARNING: No sequential cells found inside module $mod (may be purely combinational or ungrouped)."
+        }
     } else {
         puts "WARNING: No instances found for module $mod (check if ungrouped/flattened)."
     }
