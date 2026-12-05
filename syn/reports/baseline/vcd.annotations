@@ -13,70 +13,9 @@ Info   : STIM-0001 Found top instance /tb_power_workload/dut
 Info   : STIM-0002 [StimInfo] Finished design hierarchy parsing.
 Info   : STIM-0010 [StimInfo] Total number of frames '1'
 Info   : STIM-0002 Started value change section parsing.
-Info   : STIM-0012 [StimInfo] Simulation start = 2700 ps, end = 2465100 ps.
-Info   : STIM-0002 Finished processing value changes, started storage.
-Info   : STIM-0002 Stimulus has been identified as a gate level stimulus,
-       : switching on -allow_n_nets option..
-Info   : STIM-0007 [StimInfo] Stored stimulus information '/stim#1' in SDB.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_waking.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_waking.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_waking.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_waking.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_waking.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_waking.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting probability 0.50000 on undriven hierarchical pin fu_wake_done.
-Warning : The asserted TCF on an undriven hierarchical pin will not be used for TCF propagation. [TUI-94]
-        : Asserting toggle rate 0.00000 on undriven hierarchical pin fu_wake_done.
---------------------------- Annotation Report ---------------------------
-Object Type         Asserted  UnAsserted  Unconnected  Total  Asserted% 
-                                           + Constant                   
--------------------------------------------------------------------------
-Primary Ports                                                           
-  Inputs                 142           0            0    142    100.00% 
-  Outputs                 69           0            0     69    100.00% 
-  I/O                      0           0            0      0        N/A 
-Sequential Outputs                                                      
-  Memory                   0           0            0      0        N/A 
-  Flop                  1156           0            0   1156    100.00% 
-  Latch                    0           0            0      0        N/A 
-  Arch ICGC                0           0            0      0        N/A 
-  Inferred ICGC            0           0            0      0        N/A 
-  Total ICGC               0           0            0      0        N/A 
-Drivers                                                                 
-  Driver nets           3102           0            0   3102    100.00% 
-  RTL Driver nets       2960           0            0   2960    100.00% 
-DFT                                                                     
-  Input Ports              0           0            0      0        N/A 
-  Flop Outputs             0           0            0      0        N/A 
-  Memory Outputs           0           0            0      0        N/A 
--------------------------------------------------------------------------
-Info   : STIM-0013 [StimInfo] Completed successfully.
-       : Info=11, Warn=0, Error=0, Fatal=0
-Info: Removing all stims from SDB
+Error  : STIM-1010 [StimError] Parse error reading file
+       : '/w/home.12/home/jnejedly/Documents/ECE216A/m216a-digital-processing-system/syn/netlists/baseline/workload.vcd'
+       : : syntax error around line num 55873367. The VCD file specified with
+       : read_stimulus is incorrect. Please specify the correct file.
+Info   : STIM-0013 [StimInfo] Failed with Error.
+       : Info=7, Warn=0, Error=1, Fatal=0
