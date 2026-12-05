@@ -56,7 +56,6 @@ set_input_delay -min 0.03 -clock clk [remove_from_collection [all_inputs] [get_p
 set_output_delay 0.05 -clock clk [all_outputs]
 set_output_delay -min 0.03 -clock clk [all_outputs]
 
-
 # Per-module path budget multipliers (fraction of nominal clock period)
 array set path_percentage {
     fu_alu      0.55
@@ -67,17 +66,22 @@ array set path_percentage {
     req_fifo    1
 }
 
-# Sort from loosest (largest) to tightest (smallest) multiplier so that if a
-# single path traverses two modules, the tighter constraint is applied last and wins
+# Modules that have output registers but NO input registers
+set no_in_reg_mods {fu_adder}
+
+# Sort from loosest (largest) to tightest (smallest) multiplier
 set sorted_mods [list]
 foreach {mod pct} [array get path_percentage] {
     lappend sorted_mods [list $pct $mod]
 }
 set sorted_mods [lsort -real -decreasing -index 0 $sorted_mods]
+
 set clk_obj [lindex [get_db clocks] 0]
 set clk_period [get_db $clk_obj .period]
-
 puts "DB Clock Period(ps): $clk_period"
+
+# Collect all clock nets in the design so clock pins can be filtered out automatically
+set clk_nets [get_db [get_db clocks .sources] .net]
 
 foreach entry $sorted_mods {
     set pct [lindex $entry 0]
@@ -93,22 +97,42 @@ foreach entry $sorted_mods {
     if {[llength $insts] > 0} {
         set max_dly [expr {($clk_period * $pct) / 1000.0}]
 
-        # Loop per instance so multi-instantiated modules don't constrain cross-instance paths
         foreach inst $insts {
             set seq_insts [get_db $inst .insts -if {.is_sequential == true}]
-            if {[llength $seq_insts] > 0} {
-                set_max_delay $max_dly -from $seq_insts -to $seq_insts
-                puts [format "INFO: %-15s (%s) | Factor: %4.2f | Tightened max_delay: %s" \
+            set out_hpins [get_db $inst .hpins -if {.direction == out}]
+
+            # Filter out input hpins connected to any clock net
+            set in_hpins [list]
+            foreach hp [get_db $inst .hpins -if {.direction == in}] {
+                set hp_net [get_db $hp .net]
+                if {[lsearch -exact $clk_nets $hp_net] == -1} {
+                    lappend in_hpins $hp
+                }
+            }
+
+            if {[lsearch -exact $no_in_reg_mods $mod] != -1 && [llength $seq_insts] > 0} {
+                # 1. Input-unregistered module (e.g., fu_adder): constrain data input pins -> internal output regs
+                set_max_delay $max_dly -through $in_hpins -to $seq_insts
+                puts [format "INFO: %-15s (%s) | Factor: %4.2f | In-to-Reg max_delay: %s" \
                     $mod [get_db $inst .base_name] $pct $max_dly]
+
+            } elseif {[llength $seq_insts] > 0} {
+                # 2. Standard sequential module: constrain internal reg -> internal reg
+                set_max_delay $max_dly -from $seq_insts -to $seq_insts
+                puts [format "INFO: %-15s (%s) | Factor: %4.2f | Reg-to-Reg max_delay: %s" \
+                    $mod [get_db $inst .base_name] $pct $max_dly]
+
             } else {
-                puts "WARNING: No sequential cells in [get_db $inst .name] (purely combinational?)."
+                # 3. Purely combinational module: constrain data input pins -> output pins
+                set_max_delay $max_dly -from $in_hpins -to $out_hpins
+                puts [format "INFO: %-15s (%s) | Factor: %4.2f | Comb In-to-Out max_delay: %s" \
+                    $mod [get_db $inst .base_name] $pct $max_dly]
             }
         }
     } else {
         puts "WARNING: No instances found for module $mod (check module name)."
     }
 }
-
 #------------------------------------------------------------------------------
 # 4. Synthesis Settings
 #------------------------------------------------------------------------------
@@ -177,20 +201,53 @@ set nets_dir    [file normalize "$out_dir/netlists/$VAR"]
 report_timing -max_paths 1000 -nworst 2 > $reps_dir/project.timing_late
 
 set target_modules {dispatcher fu_adder fu_alu power_ctrl reg_file req_fifo}
+set target_modules {dispatcher fu_adder fu_alu power_ctrl reg_file req_fifo}
+
+# Modules that have output registers but NO input registers
+set no_in_reg_mods {fu_adder}
+
+# Collect all clock nets in the design so clock pins can be filtered out
+set clk_nets [get_db [get_db clocks .sources] .net]
 
 foreach mod $target_modules {
     # Find all hierarchical instances of this module
     set insts [get_db hinsts -if ".module.name == $mod || .module.name == ${mod}_*"]
 
     if {[llength $insts] > 0} {
-        # Collect all sequential leaf instances inside these hierarchies
-        set seq_insts [get_db $insts .insts -if {.is_sequential == true}]
+        foreach inst $insts {
+            set inst_name [get_db $inst .base_name]
+            set seq_insts [get_db $inst .insts -if {.is_sequential == true}]
+            set out_hpins [get_db $inst .hpins -if {.direction == out}]
 
-        if {[llength $seq_insts] > 0} {
-            # Constrain both startpoint and endpoint to internal sequential cells
-            report_timing -from $seq_insts -to $seq_insts -max_paths 5 > $reps_dir/$mod.timing
-        } else {
-            puts "WARNING: No sequential cells found inside module $mod (may be purely combinational or ungrouped)."
+            # Filter out input hpins connected to any clock net (or named clk*/clock*)
+            set in_hpins [list]
+            foreach hp [get_db $inst .hpins -if {.direction == in}] {
+                set hp_net [get_db $hp .net]
+                if {[lsearch -exact $clk_nets $hp_net] == -1 && ![regexp -nocase {^(clk|clock)} [get_db $hp .base_name]]} {
+                    lappend in_hpins $hp
+                }
+            }
+
+            set rep_file "$reps_dir/${mod}_${inst_name}.timing"
+
+            if {[lsearch -exact $no_in_reg_mods $mod] != -1 && [llength $seq_insts] > 0} {
+                # 1. Input-unregistered module (e.g., fu_adder): report data input pins -> internal output regs
+                report_timing -through $in_hpins -to $seq_insts -hpins -max_paths 5 > $rep_file
+                puts "INFO: Reported In-to-Reg paths for $mod ($inst_name) -> $rep_file"
+
+            } elseif {[llength $seq_insts] > 0} {
+                # 2. Standard sequential module: report internal reg -> internal reg
+                report_timing -from $seq_insts -to $seq_insts -hpins -max_paths 5 > $rep_file
+                puts "INFO: Reported Reg-to-Reg paths for $mod ($inst_name) -> $rep_file"
+
+            } elseif {[llength $in_hpins] > 0 && [llength $out_hpins] > 0} {
+                # 3. Purely combinational module: report data input pins -> output pins
+                report_timing -from $in_hpins -to $out_hpins -hpins -max_paths 5 > $rep_file
+                puts "INFO: Reported Comb In-to-Out paths for $mod ($inst_name) -> $rep_file"
+
+            } else {
+                puts "WARNING: No valid internal paths found for $mod ($inst_name)."
+            }
         }
     } else {
         puts "WARNING: No instances found for module $mod (check if ungrouped/flattened)."

@@ -1,1 +1,1 @@
-vsim +neg_tchk -suppress 3819 -suppress 3268 -voptargs=+acc work_opt.tb_power_workload
+vsim +neg_tchk -suppress 3819 -suppress 3268 -suppress 3448 -suppress 8470 -voptargs="+acc" work.tb_power_workload
