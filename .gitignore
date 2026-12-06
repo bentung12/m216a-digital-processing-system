@@ -29,5 +29,13 @@ transcript
 *.wlf
 wlf*
 modelsim.ini
+<<<<<<< HEAD
 
+=======
+*.mpf
+*.cr.mti
+*.csd
+
+# Local ModelSim project folder for the power simulations
+>>>>>>> 96a2c57ea6c3b15a6f22635816f6aed9870faa44
 pwr_sim/
