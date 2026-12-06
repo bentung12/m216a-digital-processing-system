@@ -29,3 +29,5 @@ transcript
 *.wlf
 wlf*
 modelsim.ini
+
+pwr_sim/

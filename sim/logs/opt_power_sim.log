@@ -1,0 +1,183 @@
+# Compile of N16ADFP_StdCell.v was successful.
+# Compile of tb_power_workload_opt.v was successful.
+# Compile of Project_Top.v was successful.
+# 3 compiles, 0 failed with no errors.
+vsim +neg_tchk -suppress 3819 -suppress 3268 -suppress 3448 -suppress 8470 -voptargs="+acc" work_opt.tb_power_workload
+# vsim "+neg_tchk" -suppress 3819 -suppress 3268 -suppress 3448 -suppress 8470 -voptargs=""+acc"" work_opt.tb_power_workload 
+# Start time: 14:40:31 on Dec 05,2026
+# Loading work_opt.tb_power_workload
+# Loading work_opt.Project_Top
+# Loading work_opt.fu_adder
+# Loading work_opt.RC_CG_MOD
+# Loading work_opt.CKLNQD1BWP16P90
+# Loading work_opt.SDFCNQD1BWP16P90
+# Loading work_opt.SDFCNQD1BWP16P90LVT
+# Loading work_opt.INVD1BWP16P90
+# Loading work_opt.INVD1BWP16P90LVT
+# Loading work_opt.OAI21D1BWP16P90LVT
+# Loading work_opt.ND2D1BWP16P90LVT
+# Loading work_opt.IND2D1BWP16P90LVT
+# Loading work_opt.AO21D1BWP16P90LVT
+# Loading work_opt.OAI21D1BWP16P90
+# Loading work_opt.NR2D1BWP16P90LVT
+# Loading work_opt.AOAI211D1BWP16P90LVT
+# Loading work_opt.AOI21D1BWP16P90LVT
+# Loading work_opt.OAI211D1BWP16P90LVT
+# Loading work_opt.AOI21D1BWP16P90
+# Loading work_opt.AOI31D1BWP16P90LVT
+# Loading work_opt.ND3D1BWP16P90
+# Loading work_opt.ND2D1BWP16P90
+# Loading work_opt.AO21D1BWP16P90
+# Loading work_opt.AOI211D1BWP16P90LVT
+# Loading work_opt.OR2D1BWP16P90
+# Loading work_opt.OAOI211D1BWP16P90
+# Loading work_opt.NR2D1BWP16P90
+# Loading work_opt.ND2D2BWP16P90LVT
+# Loading work_opt.IND2D1BWP16P90
+# Loading work_opt.IOAI21D1BWP16P90
+# Loading work_opt.INR2D1BWP16P90
+# Loading work_opt.INR2D1BWP16P90LVT
+# Loading work_opt.OAI32D1BWP16P90LVT
+# Loading work_opt.OAI21D2BWP16P90LVT
+# Loading work_opt.IAO21D1BWP16P90LVT
+# Loading work_opt.OAI31D1BWP16P90
+# Loading work_opt.AOI31D1BWP16P90
+# Loading work_opt.OAI221D1BWP16P90LVT
+# Loading work_opt.OR2D1BWP16P90LVT
+# Loading work_opt.INR3D1BWP16P90
+# Loading work_opt.IND4D1BWP16P90
+# Loading work_opt.IOA21D1BWP16P90
+# Loading work_opt.NR2D2BWP16P90LVT
+# Loading work_opt.IND3D1BWP16P90LVT
+# Loading work_opt.CKNR2D2BWP16P90LVT
+# Loading work_opt.AN3D1BWP16P90LVT
+# Loading work_opt.CKOR2D1BWP16P90
+# Loading work_opt.AOI22D1BWP16P90
+# Loading work_opt.OAOI211D1BWP16P90LVT
+# Loading work_opt.IND3D1BWP16P90
+# Loading work_opt.AN2D1BWP16P90LVT
+# Loading work_opt.OAI211D1BWP16P90
+# Loading work_opt.AN2D1BWP16P90
+# Loading work_opt.NR3D1BWP16P90LVT
+# Loading work_opt.IAO21D1BWP16P90
+# Loading work_opt.IOA21D1BWP16P90LVT
+# Loading work_opt.AN3D1BWP16P90
+# Loading work_opt.ND3D1BWP16P90LVT
+# Loading work_opt.NR4D1BWP16P90LVT
+# Loading work_opt.NR3D1BWP16P90
+# Loading work_opt.XOR2D1BWP16P90
+# Loading work_opt.MOAI22D1BWP16P90
+# Loading work_opt.CKND1BWP20P90
+# Loading work_opt.CKND2D1BWP16P90LVT
+# Loading work_opt.INR4D1BWP16P90LVT
+# Loading work_opt.IINR4D1BWP16P90
+# Loading work_opt.DFCNQD1BWP16P90
+# Loading work_opt.DFCNQD1BWP16P90LVT
+# Loading work_opt.CKBD1BWP16P90
+# Loading work_opt.BUFFD1BWP16P90
+# Loading work_opt.MAOI222D1BWP16P90
+# Loading work_opt.INR4D1BWP16P90
+# Loading work_opt.AOI22D1BWP16P90LVT
+# Loading work_opt.OA21D1BWP16P90
+# Loading work_opt.OA21D1BWP16P90LVT
+# Loading work_opt.fu_alu
+# Loading work_opt.RC_CG_MOD_1
+# Loading work_opt.RC_CG_MOD_2
+# Loading work_opt.DFCNQND1BWP16P90LVT
+# Loading work_opt.DFCNQD2BWP16P90LVT
+# Loading work_opt.DFCNQND2BWP16P90LVT
+# Loading work_opt.OAI22D1BWP16P90
+# Loading work_opt.OAI31D1BWP16P90LVT
+# Loading work_opt.FA1D1BWP16P90LVT
+# Loading work_opt.MAOI22D1BWP16P90
+# Loading work_opt.ND4D1BWP16P90LVT
+# Loading work_opt.INR3D2BWP16P90LVT
+# Loading work_opt.IOAI21D1BWP16P90LVT
+# Loading work_opt.FA1D2BWP16P90LVT
+# Loading work_opt.INR2D1BWP20P90LVT
+# Loading work_opt.FA1D1BWP16P90
+# Loading work_opt.MAOI222D1BWP16P90LVT
+# Loading work_opt.XNR2D1BWP16P90
+# Loading work_opt.MAOI222D2BWP16P90LVT
+# Loading work_opt.AOI221D1BWP16P90
+# Loading work_opt.MOAI22D1BWP16P90LVT
+# Loading work_opt.AOI211D1BWP16P90
+# Loading work_opt.XNR2D1BWP16P90LVT
+# Loading work_opt.MAOI22D1BWP16P90LVT
+# Loading work_opt.AOI32D1BWP16P90LVT
+# Loading work_opt.OAI22D1BWP16P90LVT
+# Loading work_opt.OAI32D1BWP16P90
+# Loading work_opt.ND2D4BWP16P90LVT
+# Loading work_opt.CKND2BWP16P90LVT
+# Loading work_opt.INVD4BWP16P90LVT
+# Loading work_opt.IAOI21D1BWP16P90LVT
+# Loading work_opt.XOR3D1BWP16P90
+# Loading work_opt.AN2D2BWP16P90LVT
+# Loading work_opt.dispatcher
+# Loading work_opt.RC_CG_MOD_3
+# Loading work_opt.RC_CG_MOD_4
+# Loading work_opt.DFCNQND1BWP16P90
+# Loading work_opt.DFCNQD2BWP16P90
+# Loading work_opt.OR2D8BWP16P90LVT
+# Loading work_opt.CKBD8BWP16P90
+# Loading work_opt.CKBD1BWP16P90LVT
+# Loading work_opt.INVD1BWP20P90LVT
+# Loading work_opt.IINR3D1BWP16P90
+# Loading work_opt.req_fifo_DEPTH3_WIDTH131
+# Loading work_opt.RC_CG_MOD_5
+# Loading work_opt.RC_CG_MOD_6
+# Loading work_opt.RC_CG_MOD_7
+# Loading work_opt.RC_CG_MOD_8
+# Loading work_opt.SDFCNQD2BWP16P90LVT
+# Loading work_opt.DFQD1BWP16P90
+# Loading work_opt.AOI222D1BWP16P90
+# Loading work_opt.power_ctrl_WAKE_CYCLES10
+# Loading work_opt.RC_CG_MOD_9
+# Loading work_opt.RC_CG_MOD_10
+# Loading work_opt.OR4D1BWP16P90
+# Loading work_opt.IAOI21D1BWP16P90
+# Loading work_opt.reg_file
+# Loading work_opt.RC_CG_MOD_11
+# Loading work_opt.RC_CG_MOD_12
+# Loading work_opt.RC_CG_MOD_13
+# Loading work_opt.RC_CG_MOD_14
+# Loading work_opt.RC_CG_MOD_15
+# Loading work_opt.RC_CG_MOD_16
+# Loading work_opt.RC_CG_MOD_17
+# Loading work_opt.RC_CG_MOD_18
+# Loading work_opt.RC_CG_MOD_19
+# Loading work_opt.RC_CG_MOD_20
+# Loading work_opt.RC_CG_MOD_21
+# Loading work_opt.RC_CG_MOD_22
+# Loading work_opt.RC_CG_MOD_23
+# Loading work_opt.RC_CG_MOD_24
+# Loading work_opt.RC_CG_MOD_25
+# Loading work_opt.RC_CG_MOD_26
+# Loading work_opt.RC_CG_MOD_27
+# Loading work_opt.DFCNQD1BWP20P90LVT
+# Loading work_opt.IND4D1BWP16P90LVT
+# Loading work_opt.AN4D1BWP16P90LVT
+# Loading work_opt.AO22D1BWP16P90
+# Loading work_opt.INR2D2BWP16P90LVT
+# Loading instances from ../syn/netlists/opt/Project_Top.sdf
+# Loading work_opt.tsmc_dla
+# Loading work_opt.tsmc_xbuf
+# Loading work_opt.tsmc_mux
+# Loading work_opt.tsmc_dff
+# Loading timing data from ../syn/netlists/opt/Project_Top.sdf
+# ** Warning: (vsim-8756) Instance 'tb_power_workload.dut.u_adder.RC_CG_HIER_INST0.RC_CGIC_INST' - Negative timing check limits detected in simulation with cells modeled without delayed copies of data or reference signals.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_power_workload File: /w/apps4/Synopsys/TSMC/CAD_TSMC-16-ADFP-FFC_Muse/Executable_Package/Collaterals/IP/stdcell/N16ADFP_StdCell/VERILOG/N16ADFP_StdCell.v Line: 8737
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_power_workload File: /w/home.12/home/jnejedly/Documents/ECE216A/m216a-digital-processing-system/tb/tb_power_workload_opt.v
+# ** Warning: (vsim-3316) No solution possible for some delayed timing check nets. 72 negative limits were zeroed. Use +ntc_warn for more info.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_power_workload File: /w/home.12/home/jnejedly/Documents/ECE216A/m216a-digital-processing-system/tb/tb_power_workload_opt.v
+run -all
+# ========================================
+# Completed Requests : 300
+# Elapsed Cycles     : 3703
+# Measurement Time   : 2221800 ps
+# ========================================
+# ** Note: $finish    : /w/home.12/home/jnejedly/Documents/ECE216A/m216a-digital-processing-system/tb/tb_power_workload_opt.v(173)
+#    Time: 2225100 ps  Iteration: 1  Instance: /tb_power_workload
+# 1
+# Break in Module tb_power_workload at /w/home.12/home/jnejedly/Documents/ECE216A/m216a-digital-processing-system/tb/tb_power_workload_opt.v line 173
